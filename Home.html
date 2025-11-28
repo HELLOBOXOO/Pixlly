@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixlly</title>
+
+<!-- Favicon -->
+
+<link rel="icon" type="image/png" href="Icons/Ghost.png">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Press Start 2P', cursive;
+    background-color: #1a1a2e;
+    color: #FFD700;
+    text-align: center;
+  }
+
+  header {
+    padding: 30px 20px;
+    border-bottom: 3px solid #FFD700;
+  }
+
+  header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  /* Search bar */
+  .search-container {
+    margin: 30px 0;
+  }
+
+  .search-container input {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 16px;
+    padding: 10px;
+    width: 300px;
+    border: 2px solid #FFD700;
+    background-color: #070a1f;
+    color: #FFD700;
+  }
+
+  .search-container input::placeholder {
+    color: #FFD700;
+  }
+
+  /* App table */
+  .app-table {
+    width: 85%;
+    margin: 0 auto 50px auto;
+    border-collapse: collapse;
+  }
+
+  .app-table th, .app-table td {
+    border: 2px solid #FFD700;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .app-table th {
+    background-color: #0d1b3d;
+  }
+
+  .app-table td {
+    background-color: #070a1f;
+  }
+
+  .app-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .download-btn {
+    background-color: #FFD700;
+    color: #070a1f;
+    border: 2px solid #FFD700;
+    padding: 10px 20px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .download-btn:hover {
+    background-color: #070a1f;
+    color: #FFD700;
+    text-decoration: underline;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 3px solid #FFD700;
+    font-size: 12px;
+  }
+
+</style>
+
+</head>
+<body>
+
+<header>
+  <h1>Pixlly Downloads</h1>
+  <p>Search and download your favorite retro apps!</p>
+</header>
+
+<!-- Search Bar -->
+
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Search apps..." onkeyup="filterApps()">
+</div>
+
+<!-- Apps Table -->
+
+<table class="app-table" id="appTable">
+  <tr>
+    <th>Icon</th>
+    <th>App Name</th>
+    <th>Description</th>
+    <th>Version</th>
+    <th>Size</th>
+    <th>Download</th>
+  </tr>
+  <tr>
+    <td><img src="Icons/editor.png" alt="Pixlly Editor" class="app-icon"></td>
+    <td>AB Download Manager</td>
+    <td>Simple pixel art editor</td>
+    <td>v1.0</td>
+    <td>5 MB</td>
+    <td><a href="#" class="download-btn">Download</a></td>
+  </tr>
+  <tr>
+    <td><img src="Icons/gallery.png" alt="Pixlly Gallery" class="app-icon"></td>
+    <td>Pixlly Gallery</td>
+    <td>View and share pixel art</td>
+    <td>v2.3</td>
+    <td>8 MB</td>
+    <td><a href="#" class="download-btn">Download</a></td>
+  </tr>
+  <tr>
+    <td><img src="Icons/animations.png" alt="Pixlly Animations" class="app-icon"></td>
+    <td>Pixlly Animations</td>
+    <td>Create retro pixel animations</td>
+    <td>v0.9</td>
+    <td>6 MB</td>
+    <td><a href="#" class="download-btn">Download</a></td>
+  </tr>
+</table>
+
+<footer>
+  &copy; 2025 Pixlly. All rights reserved.
+</footer>
+
+<script>
+function filterApps() {
+  const input = document.getElementById("searchInput").value.toLowerCase();
+  const table = document.getElementById("appTable");
+  const rows = table.getElementsByTagName("tr");
+
+  for (let i = 1; i < rows.length; i++) {
+    const appName = rows[i].getElementsByTagName("td")[1].textContent.toLowerCase();
+    if (appName.includes(input)) {
+      rows[i].style.display = "";
+    } else {
+      rows[i].style.display = "none";
+    }
+  }
+}
+</script>
+
+</body>
+</html>
